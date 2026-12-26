@@ -6,7 +6,7 @@
     <title>{{ config('app.name') }}</title>
 </head>
 <body>
-    <h1>Hello, {{ $name->isEmpty() ? 'World' : $name }}!</h1>
+    <h1>Hello, {{ $name === '' ? 'World' : $name }}!</h1>
     <form>
         <label for="name">Your name</label>
         <input id="name" name="name" value="{{ $name }}" maxlength="50">

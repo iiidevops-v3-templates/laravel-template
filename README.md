@@ -49,7 +49,9 @@ calls `/up`, so change the `Dockerfile` if you move that endpoint.
 - **Set `APP_KEY` where people use it**, to what `php artisan key:generate --show` prints. Without it the container makes a
   new key every time it starts, which ends the sessions, and several containers cannot share them.
 - **It does not read `.env`.** Give it settings as environment variables, such as `-e DB_HOST=…`. It does not run the
-  migrations either: run `php artisan migrate --force` in it.
+  migrations either: set up the database first, then run `php artisan migrate --force` in it.
+- **To use SQLite**, set `DB_DATABASE` to a file in `/app/storage`, such as `/app/storage/database.sqlite`, and mount a
+  volume there. The container cannot write to `/app/database`.
 - **Mount a volume at `/app/storage`** to keep uploaded files.
 - **With a read-only file system** (`--read-only`), add `--tmpfs /tmp --tmpfs /app/storage:uid=1000`.
 

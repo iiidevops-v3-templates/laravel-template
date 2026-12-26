@@ -14,6 +14,7 @@ class AppTest extends TestCase
 
     #[TestWith(['/', 'World'])]
     #[TestWith(['/?name=', 'World'])]
+    #[TestWith(['/?name[]=a', 'World'])]
     #[TestWith(['/?name=Amy', 'Amy'])]
     #[TestWith(['/?name=<b>', '&lt;b&gt;'])]
     public function test_page(string $url, string $name): void

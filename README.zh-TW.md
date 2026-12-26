@@ -47,8 +47,10 @@ docker run --rm -p 8080:8080 laravel-app
 
 - **正式使用時請設定 `APP_KEY`**，內容用 `php artisan key:generate --show` 產生。沒有設定時，容器每次啟動都會產生新的金鑰，
   原本的 session 會失效，多個容器之間也無法共用 session。
-- **容器不會讀取 `.env`。** 請用環境變數設定，例如 `-e DB_HOST=…`。容器也不會自動執行 migration，請在容器內執行
-  `php artisan migrate --force`。
+- **容器不會讀取 `.env`。** 請用環境變數設定，例如 `-e DB_HOST=…`。容器也不會自動執行 migration，請先設定
+  資料庫，再到容器內執行 `php artisan migrate --force`。
+- **要使用 SQLite 時**，請把 `DB_DATABASE` 設為 `/app/storage` 底下的檔案，例如 `/app/storage/database.sqlite`，並在
+  `/app/storage` 掛載 volume。容器無法寫入 `/app/database`。
 - **要保留上傳的檔案時**，請在 `/app/storage` 掛載 volume。
 - **使用唯讀檔案系統（`--read-only`）時**，請加上 `--tmpfs /tmp --tmpfs /app/storage:uid=1000`。
 
