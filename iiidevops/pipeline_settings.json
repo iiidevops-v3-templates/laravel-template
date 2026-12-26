@@ -1,0 +1,5 @@
+{
+    "name": "Laravel Template",
+    "description": "A small Laravel project to start from: an example page, an API endpoint, a health check, tests and a Dockerfile.",
+    "arguments": []
+}

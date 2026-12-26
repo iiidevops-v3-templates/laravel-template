@@ -1,0 +1,12 @@
+test::laravel:
+  stage: test
+  image: dunglas/frankenphp:php8.6-alpine
+  needs: [] # does not wait for the scans
+  script:
+    - install-php-extensions mbstring @composer
+    - composer setup --no-interaction
+    - vendor/bin/phpunit --log-junit junit.xml
+  artifacts:
+    when: always
+    reports:
+      junit: junit.xml

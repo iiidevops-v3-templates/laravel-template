@@ -1,0 +1,10 @@
+/vendor/
+/public/storage
+/storage/*.key
+.env
+.phpunit.cache/
+.phpunit.result.cache
+/junit.xml
+/auth.json
+.idea/
+.vscode/
