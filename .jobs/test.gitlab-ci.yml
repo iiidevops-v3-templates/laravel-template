@@ -1,7 +1,8 @@
+# In the stage of the scans: when a test fails, nothing is built or deployed
 test::laravel:
-  stage: test
+  stage: scan
   image: dunglas/frankenphp:php8.6-alpine
-  needs: [] # does not wait for the scans
+  needs: [] # starts at once
   script:
     - install-php-extensions mbstring @composer
     - composer setup --no-interaction
