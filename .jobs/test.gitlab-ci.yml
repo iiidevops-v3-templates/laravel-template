@@ -1,4 +1,6 @@
-# In the stage of the scans: when a test fails, nothing is built or deployed
+# In the stage of the scans: when a test fails, nothing is built or deployed.
+#
+# This file is yours: change or delete it as you like
 test::laravel:
   stage: scan
   image: dunglas/frankenphp:php8.6-alpine
