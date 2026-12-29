@@ -70,9 +70,11 @@ Scans such as SonarQube and Semgrep are switched on under **Pipeline Settings** 
 files.
 
 The tests start together with the scans, and your build and deploy jobs come after them. **When a test fails, nothing is
-built or deployed.** A scan that fails is only a warning.
+built or deployed.** From III DevOps 0.6.0 on, a scan that goes wrong is only a warning. In earlier versions some of
+them stop the pipeline, and nothing is built or deployed.
 
-The SonarQube scan does not show coverage: PHP 8.6 has no extension yet that the image can install to measure it.
+The SonarQube scan does not show coverage: PHP 8.6 has no extension yet that the image can install to measure it. Before
+III DevOps 0.6.0 it shows 0%.
 
 ## License
 
